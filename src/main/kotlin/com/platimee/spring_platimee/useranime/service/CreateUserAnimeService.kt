@@ -33,7 +33,7 @@ class CreateUserAnimeService(
         var anime = animeRepository.findById(dto.malId).orElse(null)
 
         if (anime == null) {
-            val jikanResponse: JsonNode = restTemplate.getForObject("https://api.jikan.moe/v4/anime/${dto.malId}")
+            val jikanResponse: JsonNode = restTemplate.getForObject("https://api.tenrai.org/v1/anime/${dto.malId}")
 
                 ?: throw EntityNotFoundException("Anime with ID \${dto.malId} not found on Jikan")
 
